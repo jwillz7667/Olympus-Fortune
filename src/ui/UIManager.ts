@@ -50,17 +50,19 @@ export class UIManager extends PIXI.Container {
     this.bottomPanel.clear();
 
     // Bottom panel background
-    this.bottomPanel.rect(
+    this.bottomPanel.beginFill(0x0a0a1a, 0.9);
+    this.bottomPanel.drawRect(
       0,
       GameConfig.DESIGN_HEIGHT - 120,
       GameConfig.DESIGN_WIDTH,
       120
     );
-    this.bottomPanel.fill({ color: 0x0a0a1a, alpha: 0.9 });
+    this.bottomPanel.endFill();
 
     // Top border
-    this.bottomPanel.rect(0, GameConfig.DESIGN_HEIGHT - 120, GameConfig.DESIGN_WIDTH, 3);
-    this.bottomPanel.fill({ color: GameConfig.COLORS.PRIMARY_GOLD, alpha: 0.5 });
+    this.bottomPanel.beginFill(GameConfig.COLORS.PRIMARY_GOLD, 0.5);
+    this.bottomPanel.drawRect(0, GameConfig.DESIGN_HEIGHT - 120, GameConfig.DESIGN_WIDTH, 3);
+    this.bottomPanel.endFill();
   }
 
   private setupCallbacks(): void {

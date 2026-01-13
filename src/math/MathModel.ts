@@ -3,7 +3,6 @@ import {
   SpinResult,
   TumbleResult,
   MultiplierInstance,
-  WinResult,
 } from '../types/GameTypes';
 import { SymbolConfig, MultiplierConfig, TOTAL_SYMBOL_WEIGHT } from '../config/SymbolConfig';
 import { GameConfig } from '../config/GameConfig';

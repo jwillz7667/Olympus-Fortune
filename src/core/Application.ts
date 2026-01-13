@@ -9,10 +9,12 @@ export class Application {
   public stage: PIXI.Container;
   private resizeTimeout: number | null = null;
   private scaleFactor = 1;
+  private initialized = false;
 
   private constructor() {
-    this.app = new PIXI.Application();
-    this.stage = this.app.stage;
+    // In v7, we pass options to constructor but don't create until initialize
+    this.app = null!;
+    this.stage = null!;
   }
 
   public static getInstance(): Application {
@@ -23,7 +25,8 @@ export class Application {
   }
 
   public async initialize(container: HTMLElement): Promise<void> {
-    await this.app.init({
+    // In PixiJS v7, options are passed to the constructor
+    this.app = new PIXI.Application({
       width: GameConfig.DESIGN_WIDTH,
       height: GameConfig.DESIGN_HEIGHT,
       backgroundColor: GameConfig.COLORS.BACKGROUND_DARK,
@@ -32,7 +35,10 @@ export class Application {
       antialias: true,
     });
 
-    container.appendChild(this.app.canvas);
+    this.stage = this.app.stage;
+
+    // In v7, use .view instead of .canvas
+    container.appendChild(this.app.view as HTMLCanvasElement);
 
     // Set up resize handling
     window.addEventListener('resize', this.handleResize.bind(this));
@@ -41,16 +47,21 @@ export class Application {
     // Enable interaction
     this.app.stage.eventMode = 'static';
     this.app.stage.hitArea = this.app.screen;
+
+    this.initialized = true;
   }
 
   private handleResize(): void {
+    if (!this.initialized) return;
+
     // Debounce resize events
     if (this.resizeTimeout) {
       clearTimeout(this.resizeTimeout);
     }
 
     this.resizeTimeout = window.setTimeout(() => {
-      const parent = this.app.canvas.parentElement;
+      const view = this.app.view as HTMLCanvasElement;
+      const parent = view.parentElement;
       if (!parent) return;
 
       const containerWidth = parent.clientWidth;
@@ -72,8 +83,8 @@ export class Application {
       this.app.stage.scale.set(this.scaleFactor);
 
       // Center the canvas
-      this.app.canvas.style.width = `${newWidth}px`;
-      this.app.canvas.style.height = `${newHeight}px`;
+      view.style.width = `${newWidth}px`;
+      view.style.height = `${newHeight}px`;
 
       eventBus.emit(GameEvent.GAME_RESIZE, {
         width: newWidth,

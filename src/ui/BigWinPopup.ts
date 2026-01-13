@@ -21,42 +21,34 @@ export class BigWinPopup extends PIXI.Container {
     super();
 
     this.overlay = new PIXI.Graphics();
-    this.titleText = new PIXI.Text({
-      text: 'BIG WIN!',
-      style: {
-        fontSize: 80,
-        fontWeight: 'bold',
-        fill: [0xffd700, 0xffaa00],
-        stroke: { color: 0x000000, width: 6 },
-        dropShadow: {
-          color: 0x000000,
-          blur: 10,
-          distance: 5,
-        },
-      },
+    this.titleText = new PIXI.Text('BIG WIN!', {
+      fontSize: 80,
+      fontWeight: 'bold',
+      fill: [0xffd700, 0xffaa00],
+      stroke: 0x000000,
+      strokeThickness: 6,
+      dropShadow: true,
+      dropShadowColor: 0x000000,
+      dropShadowBlur: 10,
+      dropShadowDistance: 5,
     });
-    this.amountText = new PIXI.Text({
-      text: '$0.00',
-      style: {
-        fontSize: 100,
-        fontWeight: 'bold',
-        fill: 0xffffff,
-        stroke: { color: 0x000000, width: 8 },
-        dropShadow: {
-          color: 0x000000,
-          blur: 10,
-          distance: 5,
-        },
-      },
+    this.amountText = new PIXI.Text('$0.00', {
+      fontSize: 100,
+      fontWeight: 'bold',
+      fill: 0xffffff,
+      stroke: 0x000000,
+      strokeThickness: 8,
+      dropShadow: true,
+      dropShadowColor: 0x000000,
+      dropShadowBlur: 10,
+      dropShadowDistance: 5,
     });
-    this.multiplierText = new PIXI.Text({
-      text: '0x',
-      style: {
-        fontSize: 48,
-        fontWeight: 'bold',
-        fill: 0xffff00,
-        stroke: { color: 0x000000, width: 4 },
-      },
+    this.multiplierText = new PIXI.Text('0x', {
+      fontSize: 48,
+      fontWeight: 'bold',
+      fill: 0xffff00,
+      stroke: 0x000000,
+      strokeThickness: 4,
     });
     this.particleContainer = new PIXI.Container();
 
@@ -73,8 +65,9 @@ export class BigWinPopup extends PIXI.Container {
   private draw(): void {
     // Dark overlay
     this.overlay.clear();
-    this.overlay.rect(0, 0, GameConfig.DESIGN_WIDTH, GameConfig.DESIGN_HEIGHT);
-    this.overlay.fill({ color: 0x000000, alpha: 0.7 });
+    this.overlay.beginFill(0x000000, 0.7);
+    this.overlay.drawRect(0, 0, GameConfig.DESIGN_WIDTH, GameConfig.DESIGN_HEIGHT);
+    this.overlay.endFill();
 
     // Position texts
     const centerX = GameConfig.DESIGN_WIDTH / 2;
@@ -132,14 +125,14 @@ export class BigWinPopup extends PIXI.Container {
         )
         .fromTo(
           this.titleText,
-          { scale: { x: 0, y: 0 }, alpha: 0 },
-          { scale: { x: 1, y: 1 }, alpha: 1, duration: 0.5, ease: 'back.out(2)' },
+          { scaleX: 0, scaleY: 0, alpha: 0 },
+          { scaleX: 1, scaleY: 1, alpha: 1, duration: 0.5, ease: 'back.out(2)' },
           '-=0.1'
         )
         .fromTo(
           this.amountText,
-          { scale: { x: 0.5, y: 0.5 }, alpha: 0 },
-          { scale: { x: 1, y: 1 }, alpha: 1, duration: 0.3 },
+          { scaleX: 0.5, scaleY: 0.5, alpha: 0 },
+          { scaleX: 1, scaleY: 1, alpha: 1, duration: 0.3 },
           '-=0.2'
         );
 
@@ -265,9 +258,11 @@ export class BigWinPopup extends PIXI.Container {
 
   private createCoinParticle(delay: number): void {
     const particle = new PIXI.Graphics();
-    particle.circle(0, 0, 8);
-    particle.fill({ color: 0xffd700 });
-    particle.stroke({ color: 0xffaa00, width: 2 });
+    particle.beginFill(0xffd700);
+    particle.drawCircle(0, 0, 8);
+    particle.endFill();
+    particle.lineStyle(2, 0xffaa00);
+    particle.drawCircle(0, 0, 8);
 
     const startX = Math.random() * GameConfig.DESIGN_WIDTH;
     const startY = -20;

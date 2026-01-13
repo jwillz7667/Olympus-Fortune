@@ -50,32 +50,37 @@ export class SpinButton extends PIXI.Container {
 
     // Glow effect
     this.glowEffect.clear();
-    this.glowEffect.circle(0, 0, halfSize + 10);
-    this.glowEffect.fill({ color: GameConfig.COLORS.BUTTON_GREEN, alpha: 0.3 });
+    this.glowEffect.beginFill(GameConfig.COLORS.BUTTON_GREEN, 0.3);
+    this.glowEffect.drawCircle(0, 0, halfSize + 10);
+    this.glowEffect.endFill();
     this.glowEffect.alpha = 0.5;
 
     // Background
     this.background.clear();
-    this.background.circle(0, 0, halfSize);
-    this.background.fill({ color: GameConfig.COLORS.BUTTON_GREEN });
+    this.background.beginFill(GameConfig.COLORS.BUTTON_GREEN);
+    this.background.drawCircle(0, 0, halfSize);
+    this.background.endFill();
 
     // Inner circle
     this.innerCircle.clear();
-    this.innerCircle.circle(0, 0, halfSize - 8);
-    this.innerCircle.fill({ color: 0x388e3c });
+    this.innerCircle.beginFill(0x388e3c);
+    this.innerCircle.drawCircle(0, 0, halfSize - 8);
+    this.innerCircle.endFill();
 
     // Play icon (triangle)
     this.playIcon.clear();
+    this.playIcon.beginFill(0xffffff);
     this.playIcon.moveTo(-12, -18);
     this.playIcon.lineTo(18, 0);
     this.playIcon.lineTo(-12, 18);
     this.playIcon.closePath();
-    this.playIcon.fill({ color: 0xffffff });
+    this.playIcon.endFill();
 
     // Stop icon (square) - hidden initially
     this.stopIcon.clear();
-    this.stopIcon.rect(-12, -12, 24, 24);
-    this.stopIcon.fill({ color: 0xffffff });
+    this.stopIcon.beginFill(0xffffff);
+    this.stopIcon.drawRect(-12, -12, 24, 24);
+    this.stopIcon.endFill();
     this.stopIcon.visible = false;
   }
 

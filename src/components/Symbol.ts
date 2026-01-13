@@ -118,13 +118,16 @@ export class Symbol extends PIXI.Container {
     this.winGlow.clear();
 
     // Draw win glow (initially hidden)
-    this.winGlow.circle(halfSize, halfSize, halfSize + 5);
-    this.winGlow.fill({ color: GameConfig.COLORS.WIN_GLOW, alpha: 0.5 });
+    this.winGlow.beginFill(GameConfig.COLORS.WIN_GLOW, 0.5);
+    this.winGlow.drawCircle(halfSize, halfSize, halfSize + 5);
+    this.winGlow.endFill();
 
     // Draw background circle
-    this.background.circle(halfSize, halfSize, halfSize - 4);
-    this.background.fill({ color: 0x1a1a2e });
-    this.background.stroke({ color: config.color, width: 3 });
+    this.background.beginFill(0x1a1a2e);
+    this.background.drawCircle(halfSize, halfSize, halfSize - 4);
+    this.background.endFill();
+    this.background.lineStyle(3, config.color);
+    this.background.drawCircle(halfSize, halfSize, halfSize - 4);
 
     // Draw symbol-specific graphics
     this.drawSymbolContent(config.color);
@@ -164,6 +167,7 @@ export class Symbol extends PIXI.Container {
     const g = this.symbolGraphics;
 
     // Lightning bolt
+    g.beginFill(color);
     g.moveTo(cx - 12, cy - 25);
     g.lineTo(cx + 8, cy - 3);
     g.lineTo(cx - 2, cy - 3);
@@ -171,17 +175,19 @@ export class Symbol extends PIXI.Container {
     g.lineTo(cx - 8, cy + 3);
     g.lineTo(cx + 2, cy + 3);
     g.closePath();
-    g.fill({ color });
+    g.endFill();
 
     // Glow
-    g.circle(cx, cy, 20);
-    g.fill({ color, alpha: 0.3 });
+    g.beginFill(color, 0.3);
+    g.drawCircle(cx, cy, 20);
+    g.endFill();
   }
 
   private drawCrown(cx: number, cy: number, color: number): void {
     const g = this.symbolGraphics;
 
     // Crown body
+    g.beginFill(color);
     g.moveTo(cx - 30, cy + 12);
     g.lineTo(cx - 30, cy - 8);
     g.lineTo(cx - 15, cy + 5);
@@ -190,87 +196,101 @@ export class Symbol extends PIXI.Container {
     g.lineTo(cx + 30, cy - 8);
     g.lineTo(cx + 30, cy + 12);
     g.closePath();
-    g.fill({ color });
+    g.endFill();
 
     // Gems
-    g.circle(cx - 15, cy - 2, 4);
-    g.fill({ color: 0xff4444 });
-    g.circle(cx, cy - 12, 5);
-    g.fill({ color: 0x4444ff });
-    g.circle(cx + 15, cy - 2, 4);
-    g.fill({ color: 0x44ff44 });
+    g.beginFill(0xff4444);
+    g.drawCircle(cx - 15, cy - 2, 4);
+    g.endFill();
+    g.beginFill(0x4444ff);
+    g.drawCircle(cx, cy - 12, 5);
+    g.endFill();
+    g.beginFill(0x44ff44);
+    g.drawCircle(cx + 15, cy - 2, 4);
+    g.endFill();
   }
 
   private drawRing(cx: number, cy: number, color: number): void {
     const g = this.symbolGraphics;
 
     // Ring band
-    g.circle(cx, cy + 5, 25);
-    g.stroke({ color, width: 7 });
+    g.lineStyle(7, color);
+    g.drawCircle(cx, cy + 5, 25);
 
     // Gem setting
+    g.lineStyle(0);
+    g.beginFill(0x00ffff);
     g.moveTo(cx, cy - 28);
     g.lineTo(cx - 10, cy - 15);
     g.lineTo(cx, cy - 5);
     g.lineTo(cx + 10, cy - 15);
     g.closePath();
-    g.fill({ color: 0x00ffff });
+    g.endFill();
   }
 
   private drawHourglass(cx: number, cy: number, color: number): void {
     const g = this.symbolGraphics;
 
     // Top half
+    g.beginFill(color, 0.7);
     g.moveTo(cx - 20, cy - 25);
     g.lineTo(cx + 20, cy - 25);
     g.lineTo(cx, cy);
     g.closePath();
-    g.fill({ color, alpha: 0.7 });
+    g.endFill();
 
     // Bottom half
+    g.beginFill(color);
     g.moveTo(cx - 20, cy + 25);
     g.lineTo(cx + 20, cy + 25);
     g.lineTo(cx, cy);
     g.closePath();
-    g.fill({ color });
+    g.endFill();
 
     // Frame
-    g.rect(cx - 23, cy - 28, 46, 5);
-    g.rect(cx - 23, cy + 23, 46, 5);
-    g.fill({ color: 0x8b4513 });
+    g.beginFill(0x8b4513);
+    g.drawRect(cx - 23, cy - 28, 46, 5);
+    g.drawRect(cx - 23, cy + 23, 46, 5);
+    g.endFill();
   }
 
   private drawGoblet(cx: number, cy: number, color: number): void {
     const g = this.symbolGraphics;
 
     // Cup
+    g.beginFill(color);
     g.moveTo(cx - 20, cy - 20);
     g.lineTo(cx - 15, cy + 8);
     g.lineTo(cx + 15, cy + 8);
     g.lineTo(cx + 20, cy - 20);
     g.closePath();
-    g.fill({ color });
+    g.endFill();
 
     // Stem
-    g.rect(cx - 4, cy + 8, 8, 12);
-    g.fill({ color });
+    g.beginFill(color);
+    g.drawRect(cx - 4, cy + 8, 8, 12);
+    g.endFill();
 
     // Base
-    g.ellipse(cx, cy + 22, 14, 5);
-    g.fill({ color });
+    g.beginFill(color);
+    g.drawEllipse(cx, cy + 22, 14, 5);
+    g.endFill();
   }
 
   private drawScatter(cx: number, cy: number, color: number): void {
     const g = this.symbolGraphics;
 
     // Outer glow
-    g.circle(cx, cy, 30);
-    g.fill({ color, alpha: 0.3 });
+    g.beginFill(color, 0.3);
+    g.drawCircle(cx, cy, 30);
+    g.endFill();
 
-    g.circle(cx, cy, 22);
-    g.fill({ color, alpha: 0.5 });
+    g.beginFill(color, 0.5);
+    g.drawCircle(cx, cy, 22);
+    g.endFill();
 
     // Lightning bolts around
+    g.lineStyle(2, 0xffff00);
     for (let i = 0; i < 4; i++) {
       const angle = (i * Math.PI) / 2;
       const x = cx + Math.cos(angle) * 16;
@@ -280,43 +300,45 @@ export class Symbol extends PIXI.Container {
       g.lineTo(x + 3, y);
       g.lineTo(x - 1, y);
       g.lineTo(x + 2, y + 6);
-      g.stroke({ color: 0xffff00, width: 2 });
     }
 
     // Center
-    g.circle(cx, cy, 12);
-    g.fill({ color: 0xffff00 });
+    g.lineStyle(0);
+    g.beginFill(0xffff00);
+    g.drawCircle(cx, cy, 12);
+    g.endFill();
 
-    // Add "S" text indicator
+    // Add "S" indicator
+    g.lineStyle(2, 0x000000);
     g.moveTo(cx + 4, cy - 4);
     g.arc(cx, cy - 4, 4, 0, Math.PI);
     g.arc(cx, cy + 4, 4, Math.PI, 0);
-    g.stroke({ color: 0x000000, width: 2 });
   }
 
   private drawGem(cx: number, cy: number, color: number): void {
     const g = this.symbolGraphics;
 
     // Diamond shape
+    g.beginFill(color);
     g.moveTo(cx, cy - 30);
     g.lineTo(cx + 25, cy);
     g.lineTo(cx, cy + 30);
     g.lineTo(cx - 25, cy);
     g.closePath();
-    g.fill({ color });
+    g.endFill();
 
     // Facets
+    g.lineStyle(2, 0xffffff, 0.3);
     g.moveTo(cx, cy - 30);
     g.lineTo(cx, cy + 30);
-    g.stroke({ color: 0xffffff, alpha: 0.3, width: 2 });
-
     g.moveTo(cx - 25, cy);
     g.lineTo(cx + 25, cy);
-    g.stroke({ color: 0xffffff, alpha: 0.3, width: 2 });
 
     // Shine
-    g.circle(cx - 8, cy - 8, 6);
-    g.fill({ color: 0xffffff, alpha: 0.4 });
+    g.lineStyle(0);
+    g.beginFill(0xffffff, 0.4);
+    g.drawCircle(cx - 8, cy - 8, 6);
+    g.endFill();
   }
 
   private updateMultiplierBadge(): void {
@@ -329,17 +351,16 @@ export class Symbol extends PIXI.Container {
       this.multiplierBadge = new PIXI.Container();
 
       const badge = new PIXI.Graphics();
-      badge.circle(0, 0, 20);
-      badge.fill({ color: GameConfig.COLORS.PRIMARY_GOLD });
-      badge.stroke({ color: 0xffffff, width: 2 });
+      badge.beginFill(GameConfig.COLORS.PRIMARY_GOLD);
+      badge.drawCircle(0, 0, 20);
+      badge.endFill();
+      badge.lineStyle(2, 0xffffff);
+      badge.drawCircle(0, 0, 20);
 
-      const text = new PIXI.Text({
-        text: `${this._multiplierValue}x`,
-        style: {
-          fontSize: 14,
-          fontWeight: 'bold',
-          fill: 0x000000,
-        },
+      const text = new PIXI.Text(`${this._multiplierValue}x`, {
+        fontSize: 14,
+        fontWeight: 'bold',
+        fill: 0x000000,
       });
       text.anchor.set(0.5);
 

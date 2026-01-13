@@ -52,38 +52,42 @@ export class Grid extends PIXI.Container {
     const frame = new PIXI.Graphics();
 
     // Outer frame glow
-    frame.roundRect(
+    frame.beginFill(GameConfig.COLORS.PRIMARY_GOLD, 0.1);
+    frame.drawRoundedRect(
       startX - 20,
       startY - 20,
       gridWidth + 40,
       gridHeight + 40,
       15
     );
-    frame.fill({ color: GameConfig.COLORS.PRIMARY_GOLD, alpha: 0.1 });
+    frame.endFill();
 
     // Main frame
-    frame.roundRect(
+    frame.lineStyle(4, GameConfig.COLORS.PRIMARY_GOLD, 0.8);
+    frame.drawRoundedRect(
       startX - 10,
       startY - 10,
       gridWidth + 20,
       gridHeight + 20,
       10
     );
-    frame.stroke({ color: GameConfig.COLORS.PRIMARY_GOLD, width: 4, alpha: 0.8 });
+    frame.lineStyle(0);
 
     // Inner shadow
-    frame.roundRect(
+    frame.beginFill(0x000000, 0.3);
+    frame.drawRoundedRect(
       startX - 5,
       startY - 5,
       gridWidth + 10,
       gridHeight + 10,
       8
     );
-    frame.fill({ color: 0x000000, alpha: 0.3 });
+    frame.endFill();
 
     // Grid background
-    frame.roundRect(startX, startY, gridWidth, gridHeight, 5);
-    frame.fill({ color: 0x0a0a1a, alpha: 0.9 });
+    frame.beginFill(0x0a0a1a, 0.9);
+    frame.drawRoundedRect(startX, startY, gridWidth, gridHeight, 5);
+    frame.endFill();
 
     this.frameContainer.addChild(frame);
   }
@@ -100,8 +104,9 @@ export class Grid extends PIXI.Container {
     const startY = GameConfig.DESIGN_HEIGHT / 2 - gridHeight / 2;
 
     // Add some extra height for tumble animations
-    this.maskGraphics.rect(startX - 5, startY - 5, gridWidth + 10, gridHeight + 10);
-    this.maskGraphics.fill({ color: 0xffffff });
+    this.maskGraphics.beginFill(0xffffff);
+    this.maskGraphics.drawRect(startX - 5, startY - 5, gridWidth + 10, gridHeight + 10);
+    this.maskGraphics.endFill();
 
     this.symbolContainer.mask = this.maskGraphics;
     this.addChild(this.maskGraphics);

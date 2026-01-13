@@ -81,7 +81,6 @@ export class Simulation {
         freeSpinsTriggers++;
 
         let freeSpinsRemaining = result.freeSpinsAwarded;
-        let accumulatedMultiplier = 1;
 
         while (freeSpinsRemaining > 0) {
           const freeSpinResult = this.mathModel.generateSpinResult(bet, true);

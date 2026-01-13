@@ -17,37 +17,25 @@ export class FreeSpinsDisplay extends PIXI.Container {
     super();
 
     this.background = new PIXI.Graphics();
-    this.titleText = new PIXI.Text({
-      text: 'FREE SPINS',
-      style: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        fill: 0x00ffff,
-      },
+    this.titleText = new PIXI.Text('FREE SPINS', {
+      fontSize: 20,
+      fontWeight: 'bold',
+      fill: 0x00ffff,
     });
-    this.spinsText = new PIXI.Text({
-      text: '0 / 0',
-      style: {
-        fontSize: 36,
-        fontWeight: 'bold',
-        fill: 0xffffff,
-      },
+    this.spinsText = new PIXI.Text('0 / 0', {
+      fontSize: 36,
+      fontWeight: 'bold',
+      fill: 0xffffff,
     });
-    this.multiplierLabel = new PIXI.Text({
-      text: 'MULTIPLIER',
-      style: {
-        fontSize: 14,
-        fontWeight: 'bold',
-        fill: 0xaaaaaa,
-      },
+    this.multiplierLabel = new PIXI.Text('MULTIPLIER', {
+      fontSize: 14,
+      fontWeight: 'bold',
+      fill: 0xaaaaaa,
     });
-    this.multiplierValue = new PIXI.Text({
-      text: '1x',
-      style: {
-        fontSize: 48,
-        fontWeight: 'bold',
-        fill: GameConfig.COLORS.PRIMARY_GOLD,
-      },
+    this.multiplierValue = new PIXI.Text('1x', {
+      fontSize: 48,
+      fontWeight: 'bold',
+      fill: GameConfig.COLORS.PRIMARY_GOLD,
     });
 
     this.addChild(this.background);
@@ -66,9 +54,11 @@ export class FreeSpinsDisplay extends PIXI.Container {
 
   private draw(): void {
     this.background.clear();
-    this.background.roundRect(-150, -50, 300, 180, 15);
-    this.background.fill({ color: 0x0a0a2e, alpha: 0.95 });
-    this.background.stroke({ color: 0x00ffff, width: 3 });
+    this.background.beginFill(0x0a0a2e, 0.95);
+    this.background.drawRoundedRect(-150, -50, 300, 180, 15);
+    this.background.endFill();
+    this.background.lineStyle(3, 0x00ffff);
+    this.background.drawRoundedRect(-150, -50, 300, 180, 15);
 
     this.titleText.anchor.set(0.5);
     this.titleText.y = -30;
@@ -182,7 +172,7 @@ export class FreeSpinsDisplay extends PIXI.Container {
   }
 
   private updateDisplay(): void {
-    const used = this.totalSpins - this.spinsRemaining;
+    // const used = this.totalSpins - this.spinsRemaining; // Available for future use
     this.spinsText.text = `${this.spinsRemaining} / ${this.totalSpins}`;
   }
 

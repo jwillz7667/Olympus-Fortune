@@ -19,21 +19,15 @@ export class BalanceDisplay extends PIXI.Container {
     this.displayedBalance = this.currentBalance;
 
     this.background = new PIXI.Graphics();
-    this.label = new PIXI.Text({
-      text: 'BALANCE',
-      style: {
-        fontSize: 14,
-        fontWeight: 'bold',
-        fill: 0xaaaaaa,
-      },
+    this.label = new PIXI.Text('BALANCE', {
+      fontSize: 14,
+      fontWeight: 'bold',
+      fill: 0xaaaaaa,
     });
-    this.valueText = new PIXI.Text({
-      text: this.formatCurrency(this.currentBalance),
-      style: {
-        fontSize: 26,
-        fontWeight: 'bold',
-        fill: 0xffffff,
-      },
+    this.valueText = new PIXI.Text(this.formatCurrency(this.currentBalance), {
+      fontSize: 26,
+      fontWeight: 'bold',
+      fill: 0xffffff,
     });
 
     this.addChild(this.background);
@@ -50,9 +44,11 @@ export class BalanceDisplay extends PIXI.Container {
 
   private draw(): void {
     this.background.clear();
-    this.background.roundRect(0, 0, 180, 60, 8);
-    this.background.fill({ color: GameConfig.COLORS.PANEL_BG, alpha: 0.8 });
-    this.background.stroke({ color: GameConfig.COLORS.PRIMARY_GOLD, alpha: 0.3, width: 2 });
+    this.background.beginFill(GameConfig.COLORS.PANEL_BG, 0.8);
+    this.background.drawRoundedRect(0, 0, 180, 60, 8);
+    this.background.endFill();
+    this.background.lineStyle(2, GameConfig.COLORS.PRIMARY_GOLD, 0.3);
+    this.background.drawRoundedRect(0, 0, 180, 60, 8);
 
     this.label.x = 90;
     this.label.y = 8;

@@ -1,5 +1,4 @@
 import * as PIXI from 'pixi.js';
-import gsap from 'gsap';
 import { GameConfig } from '../config/GameConfig';
 
 interface Particle {
@@ -34,8 +33,9 @@ export class ParticleManager extends PIXI.Container {
 
   private createParticleGraphics(): PIXI.Graphics {
     const g = new PIXI.Graphics();
-    g.circle(0, 0, 8);
-    g.fill({ color: 0xffd700 });
+    g.beginFill(0xffd700);
+    g.drawCircle(0, 0, 8);
+    g.endFill();
     return g;
   }
 

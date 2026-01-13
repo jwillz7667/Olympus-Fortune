@@ -22,21 +22,15 @@ export class BetSelector extends PIXI.Container {
     this.currentBet = GameConfig.BETTING.DEFAULT_BET;
 
     this.background = new PIXI.Graphics();
-    this.betLabel = new PIXI.Text({
-      text: 'BET',
-      style: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        fill: 0xaaaaaa,
-      },
+    this.betLabel = new PIXI.Text('BET', {
+      fontSize: 16,
+      fontWeight: 'bold',
+      fill: 0xaaaaaa,
     });
-    this.betValueText = new PIXI.Text({
-      text: this.formatBet(this.currentBet),
-      style: {
-        fontSize: 28,
-        fontWeight: 'bold',
-        fill: GameConfig.COLORS.PRIMARY_GOLD,
-      },
+    this.betValueText = new PIXI.Text(this.formatBet(this.currentBet), {
+      fontSize: 28,
+      fontWeight: 'bold',
+      fill: GameConfig.COLORS.PRIMARY_GOLD,
     });
 
     this.decreaseButton = this.createButton('-');
@@ -58,26 +52,27 @@ export class BetSelector extends PIXI.Container {
 
   private drawBackground(): void {
     this.background.clear();
-    this.background.roundRect(-100, -35, 200, 70, 10);
-    this.background.fill({ color: GameConfig.COLORS.PANEL_BG, alpha: 0.8 });
-    this.background.stroke({ color: GameConfig.COLORS.PRIMARY_GOLD, alpha: 0.3, width: 2 });
+    this.background.beginFill(GameConfig.COLORS.PANEL_BG, 0.8);
+    this.background.drawRoundedRect(-100, -35, 200, 70, 10);
+    this.background.endFill();
+    this.background.lineStyle(2, GameConfig.COLORS.PRIMARY_GOLD, 0.3);
+    this.background.drawRoundedRect(-100, -35, 200, 70, 10);
   }
 
   private createButton(label: string): PIXI.Container {
     const container = new PIXI.Container();
 
     const bg = new PIXI.Graphics();
-    bg.circle(0, 0, 22);
-    bg.fill({ color: 0x333333 });
-    bg.stroke({ color: 0x666666, width: 2 });
+    bg.beginFill(0x333333);
+    bg.drawCircle(0, 0, 22);
+    bg.endFill();
+    bg.lineStyle(2, 0x666666);
+    bg.drawCircle(0, 0, 22);
 
-    const text = new PIXI.Text({
-      text: label,
-      style: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        fill: 0xffffff,
-      },
+    const text = new PIXI.Text(label, {
+      fontSize: 24,
+      fontWeight: 'bold',
+      fill: 0xffffff,
     });
     text.anchor.set(0.5);
     text.y = -2;

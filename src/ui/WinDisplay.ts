@@ -16,21 +16,15 @@ export class WinDisplay extends PIXI.Container {
     super();
 
     this.background = new PIXI.Graphics();
-    this.label = new PIXI.Text({
-      text: 'WIN',
-      style: {
-        fontSize: 14,
-        fontWeight: 'bold',
-        fill: 0xaaaaaa,
-      },
+    this.label = new PIXI.Text('WIN', {
+      fontSize: 14,
+      fontWeight: 'bold',
+      fill: 0xaaaaaa,
     });
-    this.valueText = new PIXI.Text({
-      text: '$0.00',
-      style: {
-        fontSize: 32,
-        fontWeight: 'bold',
-        fill: GameConfig.COLORS.PRIMARY_GOLD,
-      },
+    this.valueText = new PIXI.Text('$0.00', {
+      fontSize: 32,
+      fontWeight: 'bold',
+      fill: GameConfig.COLORS.PRIMARY_GOLD,
     });
 
     this.addChild(this.background);
@@ -47,9 +41,11 @@ export class WinDisplay extends PIXI.Container {
 
   private draw(): void {
     this.background.clear();
-    this.background.roundRect(-120, -35, 240, 70, 10);
-    this.background.fill({ color: GameConfig.COLORS.PANEL_BG, alpha: 0.9 });
-    this.background.stroke({ color: GameConfig.COLORS.PRIMARY_GOLD, width: 3 });
+    this.background.beginFill(GameConfig.COLORS.PANEL_BG, 0.9);
+    this.background.drawRoundedRect(-120, -35, 240, 70, 10);
+    this.background.endFill();
+    this.background.lineStyle(3, GameConfig.COLORS.PRIMARY_GOLD);
+    this.background.drawRoundedRect(-120, -35, 240, 70, 10);
 
     this.label.anchor.set(0.5);
     this.label.y = -18;
@@ -66,15 +62,16 @@ export class WinDisplay extends PIXI.Container {
     this.visible = true;
     gsap.fromTo(
       this,
-      { alpha: 0, scale: { x: 0.8, y: 0.8 } },
-      { alpha: 1, scale: { x: 1, y: 1 }, duration: 0.3, ease: 'back.out' }
+      { alpha: 0, scaleX: 0.8, scaleY: 0.8 },
+      { alpha: 1, scaleX: 1, scaleY: 1, duration: 0.3, ease: 'back.out' }
     );
   }
 
   public hide(): void {
     gsap.to(this, {
       alpha: 0,
-      scale: { x: 0.8, y: 0.8 },
+      scaleX: 0.8,
+      scaleY: 0.8,
       duration: 0.2,
       onComplete: () => {
         this.visible = false;
@@ -142,7 +139,7 @@ export class WinDisplay extends PIXI.Container {
     const tier = this.getWinTier(amount, bet);
 
     // Color based on tier
-    let color = GameConfig.COLORS.PRIMARY_GOLD;
+    let color: number = GameConfig.COLORS.PRIMARY_GOLD;
     let pulseScale = 1.05;
 
     switch (tier) {

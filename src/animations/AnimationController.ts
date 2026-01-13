@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { Grid } from '../components/Grid';
 import { Symbol } from '../components/Symbol';
 import { SymbolAnimations } from './SymbolAnimations';
-import { GridPosition, SymbolType, SymbolGrid } from '../types/SymbolTypes';
+import { GridPosition, SymbolGrid } from '../types/SymbolTypes';
 import { TumbleResult, SpinResult } from '../types/GameTypes';
 import { GameConfig } from '../config/GameConfig';
 import { eventBus } from '../core/EventEmitter';

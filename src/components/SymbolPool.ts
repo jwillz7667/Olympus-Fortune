@@ -1,3 +1,4 @@
+import * as PIXI from 'pixi.js';
 import { Symbol } from './Symbol';
 import { SymbolType } from '../types/SymbolTypes';
 import { GameConfig } from '../config/GameConfig';

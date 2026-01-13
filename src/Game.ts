@@ -12,7 +12,7 @@ import { AudioManager } from './audio/AudioManager';
 import { GameConfig } from './config/GameConfig';
 import { SoundId } from './config/AudioConfig';
 import { GameState, SpinResult, WinTier, WIN_TIER_THRESHOLDS } from './types/GameTypes';
-import { GameEvent } from './types/EventTypes';
+import { GameEvent, StateChangedPayload } from './types/EventTypes';
 
 export class Game {
   private app: Application;
@@ -31,8 +31,6 @@ export class Game {
   private uiContainer: PIXI.Container;
 
   private currentSpinResult: SpinResult | null = null;
-  private isAutoplay = false;
-  private autoplayCount = 0;
 
   constructor() {
     this.app = Application.getInstance();
@@ -100,46 +98,53 @@ export class Game {
     const colors = [0x1a1a2e, 0x16213e, 0x0f3460];
 
     for (let i = 0; i < 3; i++) {
-      bg.rect(
+      bg.beginFill(colors[i]);
+      bg.drawRect(
         0,
         (GameConfig.DESIGN_HEIGHT / 3) * i,
         GameConfig.DESIGN_WIDTH,
         GameConfig.DESIGN_HEIGHT / 3 + 10
       );
-      bg.fill({ color: colors[i] });
+      bg.endFill();
     }
 
     // Decorative elements
     // Top glow
-    bg.ellipse(
+    bg.beginFill(0xffd700, 0.05);
+    bg.drawEllipse(
       GameConfig.DESIGN_WIDTH / 2,
       0,
       GameConfig.DESIGN_WIDTH / 2,
       200
     );
-    bg.fill({ color: 0xffd700, alpha: 0.05 });
+    bg.endFill();
 
     // Title area
     const titleBg = new PIXI.Graphics();
-    titleBg.roundRect(
+    titleBg.beginFill(0x0a0a1a, 0.8);
+    titleBg.drawRoundedRect(
       GameConfig.DESIGN_WIDTH / 2 - 250,
       20,
       500,
       60,
       10
     );
-    titleBg.fill({ color: 0x0a0a1a, alpha: 0.8 });
-    titleBg.stroke({ color: 0xffd700, alpha: 0.5, width: 2 });
+    titleBg.endFill();
+    titleBg.lineStyle(2, 0xffd700, 0.5);
+    titleBg.drawRoundedRect(
+      GameConfig.DESIGN_WIDTH / 2 - 250,
+      20,
+      500,
+      60,
+      10
+    );
 
     // Title text
-    const title = new PIXI.Text({
-      text: 'OLYMPUS FORTUNE',
-      style: {
-        fontSize: 36,
-        fontWeight: 'bold',
-        fill: [0xffd700, 0xffaa00],
-        letterSpacing: 4,
-      },
+    const title = new PIXI.Text('OLYMPUS FORTUNE', {
+      fontSize: 36,
+      fontWeight: 'bold',
+      fill: [0xffd700, 0xffaa00],
+      letterSpacing: 4,
     });
     title.anchor.set(0.5);
     title.x = GameConfig.DESIGN_WIDTH / 2;
@@ -156,7 +161,7 @@ export class Game {
     this.ui.onBetChanged = (bet) => this.onBetChanged(bet);
 
     // State change handler
-    eventBus.on(GameEvent.STATE_CHANGED, (payload) => {
+    eventBus.on<StateChangedPayload>(GameEvent.STATE_CHANGED, (payload) => {
       console.log(`State: ${payload.previousState} -> ${payload.newState}`);
     });
   }
@@ -308,7 +313,7 @@ export class Game {
     this.completeSpinCycle();
   }
 
-  private async startFreeSpins(spinsAwarded: number, scatterCount: number): Promise<void> {
+  private async startFreeSpins(spinsAwarded: number, _scatterCount: number): Promise<void> {
     this.stateMachine.transitionTo(GameState.FREE_SPINS_INTRO);
 
     // Play trigger sound
@@ -409,9 +414,9 @@ export class Game {
     }
   }
 
-  private update(ticker: PIXI.Ticker): void {
+  private update(deltaTime: number): void {
     // Update particles
-    this.particleManager.update(ticker.deltaTime);
+    this.particleManager.update(deltaTime);
   }
 
   private delay(ms: number): Promise<void> {
